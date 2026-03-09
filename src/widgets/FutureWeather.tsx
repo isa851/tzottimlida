@@ -17,11 +17,11 @@ function FutureWeather({ cards }: { cards: TCardData[] }) {
   const inactive = "bg-[#4F4F4F] text-white shadow-[0_0_18px_rgba(150,150,150,0.5)]"
 
   return (
-    <div>
+    <div className="w-full">
 
-      <div className="!mt-[50px] flex justify-between items-center rounded-xl">
+      <div className="!mt-[50px] flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center rounded-xl">
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
 
           <button
             onClick={() => setMode("week")}
@@ -46,17 +46,19 @@ function FutureWeather({ cards }: { cards: TCardData[] }) {
 
         </div>
 
-        <button
-          onClick={() => setMode("none")}
-          className="bg-[#4F4F4F] text-white !px-[28px] !py-[7px] rounded-lg shadow-[0_0_18px_rgba(150,150,150,0.5)]"
-        >
-          Отменить
-        </button>
+        <div className="flex sm:justify-end">
+          <button
+            onClick={() => setMode("none")}
+            className="bg-[#4F4F4F] text-white !px-[28px] !py-[7px] rounded-lg shadow-[0_0_18px_rgba(150,150,150,0.5)]"
+          >
+            Отменить
+          </button>
+        </div>
 
       </div>
 
       {visibleCards.length > 0 && (
-        <div className="shadow-[0_0_18px_rgba(150,150,150,0.5)] grid grid-cols-7 gap-[20px] !mt-[20px] !mb-[20px] !p-[20px] bg-[#4F4F4F] rounded-xl">
+        <div className="shadow-[0_0_18px_rgba(150,150,150,0.5)] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-[12px] sm:gap-[16px] md:gap-[20px] !mt-[20px] !mb-[20px] !p-[16px] sm:!p-[20px] bg-[#4F4F4F] rounded-xl overflow-x-auto">
           {visibleCards.map((card) => (
             <Cards key={card.id} card={card} />
           ))}
