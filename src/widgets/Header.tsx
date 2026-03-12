@@ -1,51 +1,50 @@
 import { Select } from "antd"
 import headerLogo from "../shared/images/HeaderLogo.svg"
 import HeaderIcon from "../shared/images/HeaderIcon.svg"
+import { useWeather } from "../shared/context/WeatherContext"
 
 function Header() {
-
-  const handleChange = (value: string) => {
-    console.log(`selected ${value}`)
-  }
+  const { city, setCity, toggleTheme, theme } = useWeather();
+  const isDark = theme === 'dark';
 
   return (
-    <header className="">
-
-      <div className="border-[white] justify-between flex items-center">
-
+    <header className="!mb-8">
+      <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img src={headerLogo} alt="logo" className="w-[65px] h-[65px]" />
-
           <h1 className="text-[#4793FF] font-semibold text-[25px] tracking-wide uppercase">
             React Weather
           </h1>
         </div>
 
         <div className="flex items-center gap-4">
-
-          <img src={HeaderIcon} alt="icon" className="w-[35px] h-[35px] opacity-80" />
+          <div 
+            onClick={toggleTheme} 
+            className="cursor-pointer hover:scale-110 transition-transform active:scale-95"
+          >
+            <img 
+              src={HeaderIcon} 
+              alt="theme" 
+              className={`w-[35px] h-[35px] ${isDark ? 'opacity-100' : 'invert opacity-80'}`} 
+            />
+          </div>
 
           <Select
-            defaultValue="Выбрать город"
-            style={{ width: 160,
-              backgroundColor:"#4F4F4F",
-              border:"none",
-              color:"#FFFFFF"
-            }}
-            onChange={handleChange}
+            value={city}
+            className={`weather-select ${isDark ? 'dark' : 'light'}`}
+            style={{ width: 160 }}
+            onChange={setCity}
             options={[
-              { value: "Osh", label: "Osh" },
-              { value: "Bishkek", label: "Bishkek" },
-              { value: "Tokmok", label: "Tokmok" },
-              { value: "Tashkent", label: "Tashkent", disabled: true },
+              { value: "Osh", label: "Ош" },
+              { value: "Bishkek", label: "Бишкек" },
+              { value: "Tokmok", label: "Токмок" },
+              { value: "Tashkent", label: "Ташкент" },
+              { value: "London", label: "Лондон" },
             ]}
           />
-
         </div>
-
       </div>
     </header>
-
   )
 }
 
